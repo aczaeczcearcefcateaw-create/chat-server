@@ -1,6 +1,7 @@
 const WebSocket = require('ws');
 
-const wss = new WebSocket.Server({ port: 8080 });
+const PORT = process.env.PORT || 8080;
+const wss = new WebSocket.Server({ port: PORT });
 
 let clients = [];
 
@@ -20,4 +21,4 @@ wss.on('connection', (ws) => {
   });
 });
 
-console.log('✅ WebSocket server running on port 8080');
+console.log('✅ WebSocket server running on port', PORT);
